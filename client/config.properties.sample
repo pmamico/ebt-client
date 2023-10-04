@@ -1,0 +1,53 @@
+
+###### Üzenetek fájlrendszer tárolás beállításai
+
+# A ClientBackend,  ClientStorage implementációk a BLOB adatokat adatbázisban tárolják vagy fájlrendszeren 
+#	FILESYSTEM	- BLOB adatok fájlrendszeren tárolódjanak. Ez a javasolt tárolási mód.
+# 	DATABASE	- BLOB adatok adatbázisban tárolódjanak. Csakis akkor javasoljuk, ha az adatbázis-kezelõvel üzembiztosan lehet nagyméretû BLOB adatokat használni.
+blob-storage-option=FILESYSTEM
+
+#  A szakmai rendszer értesítése a letöltött üzenet feldolgozásáról (vagyis a ClientBackendImpl implementáció) a korábbi verzióval kompatibilis módon tárolja-e le a fájlrendszerre a fájlokat.
+#	NONE - Nincs kompatibilitás, csak akkor ment a fájlrendszerre, ha blob-storage-option értéke FILESYSTEM.
+#	PHASE1 - Korábbi verzióval kompatibilisen minden fájlt (BLOB és property fájlok) elment a fájlrendszerre is, függetlenül a blob-storage-option beállítástól.
+compatibility-option=PHASE1
+
+###### Üzenet munkakönyvtárak
+
+# Akkor kell megadni õket, ha következõk közül valamelyik teljesül:
+# 	blob-storage-option=FILESYSTEM
+# 	compatibility-option=PHASE1
+##
+
+# Letöltött borítékolt üzenetek könyvtára
+client-download-downloadedFolder=
+#Letöltött üzenetdarabok könyvtára
+client-download-downloadedSegmentFolder=
+# Letöltött szakmai üzenetek könyvtára
+client-download-downloadProcessedFolder=
+# Feltöltésre elõkészítendõ szakmai üzenetek könyvtára
+client-upload-uploadPrepareFolder=
+# Feltöltendõ borítékolt üzenetek könyvtára
+client-upload-uploadFolder=
+# Feltöltött borítékolt üzenetek könyvtára (az elõzõnél a válasz tértivevénnyel több)
+client-upload-uploadFinishedFolder=
+
+###### Letöltött NAV tanúsítványok könyvtára
+# Mindig meg kell adni
+client-download-downloadedCertificatesFolder=
+
+####### Feltöltésre elõkészítendõ szakmai üzenetek importálása
+# Az importálás funkciót akkor kell használni, ha a feltöltendõ üzenet adatait csak fájlrendszeren keresztül tudja átadni 
+# a szakmai rendszer, tehát nem képes a hu.gov.nav.ebt.client.sdk.logic.ClientStorage.saveUploadableBusinessMessage() 
+# meghívására, vagy az adatbázisba történõ beszúrásra.
+##
+
+# Feltöltésre elõkészítendõ szakmai üzenetek import könyvtára
+client-upload-importFolder=
+# Importált, feldolgozott üzenetek könyvtára (a client-upload-importFolder-bõl ide kerülnek át a beimportált üzenetek)
+client-upload-importProcessedFolder=
+
+####### A ClientBackend,  ClientStorage implementációk adatbázis kapcsolata
+DB_DRIVER_CLASS_NAME=org.hsqldb.jdbcDriver
+DB_USER=EBT
+DB_PASSWORD=ebt12
+DB_URL=jdbc:hsqldb:file:database/hsqldb/data/ebtdb;shutdown=true;

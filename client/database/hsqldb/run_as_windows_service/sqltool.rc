@@ -1,0 +1,42 @@
+# $Id: sqltool.rc 5177 2013-02-18 03:01:24Z unsaved $
+
+# This is a sample RC configuration file used by SqlTool, DatabaseManager,
+# and any other program that uses the org.hsqldb.lib.RCData class.
+# See the documentation for SqlTool for various ways to use this file.
+
+# If you have the least concerns about security, then secure access to
+# your RC file.
+
+# You can run SqlTool right now by copying this file to your home directory
+# and running
+#    java -jar /path/to/sqltool.jar mem
+# This will access the first urlid definition below in order to use a 
+# personal Memory-Only database.
+# "url" values may, of course, contain JDBC connection properties, delimited
+# with semicolons.
+# As of revision 3347 of SqlFile, you can also connect to datasources defined
+# here from within an SqlTool session/file with the command "\j urlid".
+
+# You can use Java system property values in this file like this:  ${user.home}
+
+# The only feature added recently is the optional "transiso" setting,
+# which may be set to an all-caps transaction isolation level as listed
+# in the Java API Spec for java.sql.Connection.
+# Windows users are advised to use forward slashes instead of reverse slashes,
+# and to avoid paths containing spaces or other funny characters.  (This
+# recommendation applies to any Java app, not just SqlTool).
+
+
+# Alapertelmezetten az ebtdb nevu urlid-val azonositott peldany kapcsolodasi adatai:
+urlid ebtdb
+url jdbc:hsqldb:hsql://localhost/ebtdb
+username SA
+password
+
+# Ha tovabbi peldanyokhoz is kapcsolodni kell, akkor azok kapcsolodasi adatait is meg kell adni. 
+# Pelda a ebtdb99 urlid-ju peldany azonositoja.
+urlid ebtdb99
+url jdbc:hsqldb:hsql://localhost/ebtdb99
+username SA
+password
+

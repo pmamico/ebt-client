@@ -1,0 +1,2 @@
+
+"%PRUNSRV%" delete EBT_CLIENT

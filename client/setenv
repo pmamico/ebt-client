@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# ----------------------------------------------------------------------------
+#  Set Environment Shell Script
+#
+#   CLIENT_HOME   Home of EBT Client installation.
+#
+#   JAVA_HOME     Must point at your Java Development Kit installation.
+#
+# -----------------------------------------------------------------------------
+
+export CLIENT_HOME=/data/ebt/client
+export JAVA_HOME=/usr/java/jdk1.8.0_231
+
+
+echo " Using CLIENT_HOME: $CLIENT_HOME"
+echo " Using JAVA_HOME:  $JAVA_HOME"

@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<a:Test xmlns:a="http://schemas.vam.gov.hu/VPCommunicationTest/1.0">
+	<a:Creator>EBT UGYFEL</a:Creator>
+	<a:Created>2009-01-29T09:10:25+01:00</a:Created>
+	<a:TestCode>ABC123</a:TestCode>
+	<a:Comment>Ez a második kommunikációs teszt </a:Comment>
+	<a:Detail>
+		<BarmilyenNevLehetItt/>
+	</a:Detail>
+</a:Test>

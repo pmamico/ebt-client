@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:jee="http://www.springframework.org/schema/jee" xmlns:aop="http://www.springframework.org/schema/aop"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.0.xsd http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.0.xsd http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.0.xsd">
+	   
+    <bean id="triggerDownloadElltam" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="download"/>
+                <property name="arguments">
+                    <list>
+                        <value>http://nav.gov.hu/EBT/ELLTAM</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 50 seconds -->
+        <property name="startDelay" value="50000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+    <bean id="triggerProcessDownloadedElltam" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="processDownloaded"/>
+                <property name="arguments">
+                    <list>
+                        <value>http://nav.gov.hu/EBT/ELLTAM</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 110 seconds -->
+        <property name="startDelay" value="110000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+    <bean id="triggerPrepareForUploadElltam" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="prepareForUpload"/>
+                <property name="arguments">
+                    <list>
+                        <value>http://nav.gov.hu/EBT/ELLTAM</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 70 seconds -->
+        <property name="startDelay" value="70000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+    <bean id="triggerUploadElltam" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="upload"/>
+                <property name="arguments">
+                    <list>
+                        <value>http://nav.gov.hu/EBT/ELLTAM</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 130 seconds -->
+        <property name="startDelay" value="130000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+    <bean id="triggerDownloadVhr" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="download"/>
+                <property name="arguments">
+                    <list>
+                        <value>http://nav.gov.hu/EBT/VHR</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 20 seconds -->
+        <property name="startDelay" value="20000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+    <bean id="triggerProcessDownloadedVhr" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="processDownloaded"/>
+                <property name="arguments">
+                    <list>
+                        <value>http://nav.gov.hu/EBT/VHR</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 80 seconds -->
+        <property name="startDelay" value="80000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+    <bean id="triggerPrepareForUploadVhr" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="prepareForUpload"/>
+                <property name="arguments">
+                    <list>
+                        <value>http://nav.gov.hu/EBT/VHR</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 40 seconds -->
+        <property name="startDelay" value="40000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+    <bean id="triggerUploadVhr" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="upload"/>
+                <property name="arguments">
+                    <list>
+                        <value>http://nav.gov.hu/EBT/VHR</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 100 seconds -->
+        <property name="startDelay" value="100000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+
+    <bean id="triggerDownloadBubar" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="download"/>
+                <property name="arguments">
+                    <list>
+                        <value>http://nav.gov.hu/EBT/BUBAR</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 50 seconds -->
+        <property name="startDelay" value="50000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+    <bean id="triggerProcessDownloadedBubar" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="processDownloaded"/>
+                <property name="arguments">
+                    <list>
+                        <value>http://nav.gov.hu/EBT/BUBAR</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 110 seconds -->
+        <property name="startDelay" value="110000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+    <bean id="triggerPrepareForUploadBubar" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="prepareForUpload"/>
+                <property name="arguments">
+                    <list>
+                        <value>http://nav.gov.hu/EBT/BUBAR</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 70 seconds -->
+        <property name="startDelay" value="70000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+    <bean id="triggerUploadBubar" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="upload"/>
+                <property name="arguments">
+                    <list>
+                        <value>http://nav.gov.hu/EBT/BUBAR</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 130 seconds -->
+        <property name="startDelay" value="130000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+
+    <bean id="triggerImport" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="clientExample"/>
+                <property name="targetMethod" value="uploadImport"/>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <!-- 10 seconds -->
+        <property name="startDelay" value="10000"/>
+        <!-- repeat every 120 seconds -->
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+	
+	<!-- Teszt üzemmód - Automata válaszoló konfigurációja -->
+	<!--
+    <bean id="tesztLogic" class="hu.gov.nav.ebt.client.backend.logic.TesterLogicImpl">
+        <constructor-arg index="0" value="${blob-storage-option}"/>
+        <property name="dataSourceFactory" ref="dataSourceFactory"/>
+        <property name="messageSource" ref="clientMessageSource"/>
+        <property name="jdbcTemplate" ref="jdbcTemplate"/>
+        <property name="downloadProcessedFolder" value="${client-download-downloadProcessedFolder}"/>
+        <property name="from" value="${client-upload-from}"/>
+        <property name="onBehalfOf" value="${client-upload-onBehalfOf}"/>
+    </bean>
+    <bean id="scheduledTester" class="hu.gov.nav.ebt.client.backend.run.ScheduledTester">
+        <constructor-arg index="0" ref="clientStorage"/>
+        <constructor-arg index="1" ref="tesztLogic"/>
+        <constructor-arg index="2" ref="dataSourceFactory"/>
+        <constructor-arg index="3" ref="txManager"/>
+        <constructor-arg index="4" ref="clientExample"/>
+    </bean>
+	
+    <bean id="triggerTesterVhr" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="scheduledTester"/>
+                <property name="targetMethod" value="process"/>
+                <property name="arguments">
+                    <list>
+                        <value>c:/ebt/tesztresponseparameters.xml</value>
+                        <value>http://nav.gov.hu/EBT/VHR</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <property name="startDelay" value="10000"/>
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+	
+    <bean id="triggerTesterElltam" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="scheduledTester"/>
+                <property name="targetMethod" value="process"/>
+                <property name="arguments">
+                    <list>
+                        <value>c:/ebt/tesztresponseparameters.xml</value>
+                        <value>http://nav.gov.hu/EBT/ELLTAM</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <property name="startDelay" value="10000"/>
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+
+    <bean id="triggerTesterBubar" class="org.springframework.scheduling.quartz.SimpleTriggerBean">
+        <property name="jobDetail">
+            <bean class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+                <property name="targetObject" ref="scheduledTester"/>
+                <property name="targetMethod" value="process"/>
+                <property name="arguments">
+                    <list>
+                        <value>c:/ebt/tesztresponseparameters.xml</value>
+                        <value>http://nav.gov.hu/EBT/BUBAR</value>
+                    </list>
+                </property>
+                <property name="concurrent" value="false"/>
+            </bean>
+        </property>
+        <property name="startDelay" value="10000"/>
+        <property name="repeatInterval" value="120000"/>
+    </bean>
+
+	-->
+	
+    <bean id="schedulerFactory" class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+        <property name="triggers">
+            <list>
+				<!-- Egyszerre ne legyen aktív a Teszt és a Normál üzemmód! -->
+				<!-- Normál üzemmód -->
+                <ref bean="triggerDownloadElltam"/>
+                <ref bean="triggerProcessDownloadedElltam"/>
+                <ref bean="triggerPrepareForUploadElltam"/>
+                <ref bean="triggerUploadElltam"/>
+
+                <ref bean="triggerDownloadVhr"/>
+                <ref bean="triggerProcessDownloadedVhr"/>
+                <ref bean="triggerPrepareForUploadVhr"/>
+                <ref bean="triggerUploadVhr"/>
+
+                <ref bean="triggerDownloadBubar"/>
+                <ref bean="triggerProcessDownloadedBubar"/>
+                <ref bean="triggerPrepareForUploadBubar"/>
+                <ref bean="triggerUploadBubar"/>
+
+                <ref bean="triggerImport"/>
+				
+                <!-- Teszt üzemmód - Automata válaszoló -->
+				<!-- 
+                <ref bean="triggerTesterVhr"/>
+                <ref bean="triggerTesterElltam"/>
+                <ref bean="triggerTesterBubar"/>
+				-->
+            </list>
+        </property>
+        <property name="autoStartup" value="false"/>
+    </bean>
+</beans>

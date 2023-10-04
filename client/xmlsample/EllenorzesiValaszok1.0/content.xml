@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EllenorzesiValaszok
+    xmlns = "http://schemas.nav.gov.hu/EBT/ELLTAM/1.0"
+    xmlns:mf = "http://schemas.nav.gov.hu/ASiC/MANIFEST/1.0"
+    xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance">
+  <UzenetAzonosito>UzenetAzonosito1</UzenetAzonosito>
+  <Bank>
+    <SzervezetNeve>Példa Bank</SzervezetNeve>
+    <SzervezetCime>
+      <Orszagkod>HU</Orszagkod>
+      <Iranyitoszam>1234</Iranyitoszam>
+      <Telepules>Telepules</Telepules>
+      <Kerulet>Kerulet</Kerulet>
+      <KozteruletNeve>KozteruletNeve</KozteruletNeve>
+      <KozteruletJellege>KozteruletJellege</KozteruletJellege>
+      <Hazszam>Hazszam</Hazszam>
+      <Epulet>Epulet</Epulet>
+      <Lepcsohaz>Lepcsohaz</Lepcsohaz>
+      <Szint>Szint</Szint>
+      <Ajto>Ajto</Ajto>
+    </SzervezetCime>
+    <BankAzonosito>108</BankAzonosito>
+  </Bank>
+  <EllenorzesiValasz>
+    <MegkeresesAzonosito>A01234567890</MegkeresesAzonosito>
+    <Ugyintezo>
+      <Nev>Pók</Nev>
+      <Telefon>Mónika</Telefon>
+    </Ugyintezo>
+    <PenzintezetiUgyszam>12345678</PenzintezetiUgyszam>
+    <Ados>
+      <Szemely>
+        <Nev>
+          <VezetekNev>Alapos</VezetekNev>
+          <KeresztNev>Aladár</KeresztNev>
+        </Nev>
+        <Cim>
+          <Orszagkod>HU</Orszagkod>
+          <Iranyitoszam>1088</Iranyitoszam>
+          <Telepules>Budapest</Telepules>
+          <KozteruletNeve>Szentkirályi</KozteruletNeve>
+        </Cim>
+        <AnyjaNeve>
+          <VezetekNev>Kovács</VezetekNev>
+        </AnyjaNeve>
+        <SzuletesiHely>Budapest</SzuletesiHely>
+        <SzuletesiIdo>1967-08-13</SzuletesiIdo>
+        <SzemelyAzonositoAdatok>
+          <AdoAzonositoJel>8400011756</AdoAzonositoJel>
+        </SzemelyAzonositoAdatok>
+      </Szemely>
+    </Ados>
+    <InformacioAMegtakaritasiFormakrol>
+      <LakossagiFolyoszamlaInformacio>
+        <Vezetett>true</Vezetett>
+      </LakossagiFolyoszamlaInformacio>
+      <LakossagiFolyoszamlaInformacio>
+        <Vezetett>true</Vezetett>
+      </LakossagiFolyoszamlaInformacio>
+      <VallalkozoiFolyoszamlaInformacio>
+        <Vezetett>true</Vezetett>
+      </VallalkozoiFolyoszamlaInformacio>
+      <VallalkozoiFolyoszamlaInformacio>
+        <Vezetett>true</Vezetett>
+      </VallalkozoiFolyoszamlaInformacio>
+      <DevizaszamlaInformacio>
+        <Vezetett>true</Vezetett>
+      </DevizaszamlaInformacio>
+      <DevizaszamlaInformacio>
+        <Vezetett>true</Vezetett>
+      </DevizaszamlaInformacio>
+      <ErtekpapirszamlaInformacio>
+        <Vezetett>true</Vezetett>
+      </ErtekpapirszamlaInformacio>
+      <ErtekpapirszamlaInformacio>
+        <Vezetett>true</Vezetett>
+      </ErtekpapirszamlaInformacio>
+      <TakarekszamlaInformacio>
+        <Vezetett>true</Vezetett>
+      </TakarekszamlaInformacio>
+      <TakarekszamlaInformacio>
+        <Vezetett>true</Vezetett>
+      </TakarekszamlaInformacio>
+      <TakarekbetetkonyvInformacio>
+        <Vezetett>true</Vezetett>
+      </TakarekbetetkonyvInformacio>
+      <TakarekbetetkonyvInformacio>
+        <Vezetett>true</Vezetett>
+      </TakarekbetetkonyvInformacio>
+      <LakastakarekInformacio>
+        <Vezetett>true</Vezetett>
+      </LakastakarekInformacio>
+      <LakastakarekInformacio>
+        <Vezetett>true</Vezetett>
+      </LakastakarekInformacio>
+      <NyugdijtakarekInformacio>
+        <Vezetett>true</Vezetett>
+      </NyugdijtakarekInformacio>
+      <NyugdijtakarekInformacio>
+        <Vezetett>true</Vezetett>
+      </NyugdijtakarekInformacio>
+      <EgeszsegtakarekInformacio>
+        <Vezetett>true</Vezetett>
+      </EgeszsegtakarekInformacio>
+      <EgeszsegtakarekInformacio>
+        <Vezetett>true</Vezetett>
+      </EgeszsegtakarekInformacio>
+      <EletbiztositasInformacio>
+        <Vezetett>true</Vezetett>
+      </EletbiztositasInformacio>
+      <EletbiztositasInformacio>
+        <Vezetett>true</Vezetett>
+      </EletbiztositasInformacio>
+      <MegtakarKombEletbiztositasInformacio>
+        <Vezetett>true</Vezetett>
+      </MegtakarKombEletbiztositasInformacio>
+      <MegtakarKombEletbiztositasInformacio>
+        <Vezetett>true</Vezetett>
+      </MegtakarKombEletbiztositasInformacio>
+      <EgyebMegtakarFormakInformacio>
+        <Vezetett>true</Vezetett>
+      </EgyebMegtakarFormakInformacio>
+      <EgyebMegtakarFormakInformacio>
+        <Vezetett>true</Vezetett>
+      </EgyebMegtakarFormakInformacio>
+      <SzefszolgaltatasInformacio>
+        <Vezetett>true</Vezetett>
+      </SzefszolgaltatasInformacio>
+      <SzefszolgaltatasInformacio>
+        <Vezetett>true</Vezetett>
+      </SzefszolgaltatasInformacio>
+      <HitelszamlaInformacio>
+        <Vezetett>true</Vezetett>
+      </HitelszamlaInformacio>
+      <HitelszamlaInformacio>
+        <Vezetett>true</Vezetett>
+      </HitelszamlaInformacio>
+    </InformacioAMegtakaritasiFormakrol>
+    <ValaszStatusz>0</ValaszStatusz>
+    <KeszultHely>Szeged</KeszultHely>
+    <KeszultDatum>2014-08-13</KeszultDatum>
+    <KeszitetteNev>Keszeg</KeszitetteNev>
+    <KeszitetteTitulus>János</KeszitetteTitulus>
+  </EllenorzesiValasz>
+  <mf:manifest>
+        <!--a category a megkeresesben megadott KozlendoInformacio tipusara hivatkozik  
+        -->
+        <mf:file-entry
+            id = "A1"
+            reference = "A01234567890"
+            category = "ForgalmiKivonat"
+            description = ""
+            full-path = "scan.jpg"
+            media-type = "image/jpeg"
+            size = "134752"/>
+    </mf:manifest>
+</EllenorzesiValaszok>

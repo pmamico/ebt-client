@@ -1,0 +1,186 @@
+
+###### Borítékolási információk
+
+# Küldõ felhasználó azonosítója. Formátum: „user:” + KKK felhasználó azonosítója
+client-upload-from=
+# Küldõ KKK2 ügyfél azonosítója. Formátum: „egyebazon:” + azonosító (GIRO kód)
+client-upload-onBehalfOf=
+
+###### NAV webszolgáltatás beállítások
+
+# NAV felé ügyfél autentikációs tanúsítvány adatok
+bank-auth-pfxFile=
+bank-auth-pfxPassword=
+bank-auth-keyStoreType=
+# Pkcs11 kulcstár esetén a java.security fájlban regisztrált SunPKCS11 security provider 
+# regisztrálásánál tartozó konfigurációs fájlban található példány név. pl.: SunPKCS11-Oberthur
+bank-auth-provider=
+
+# NAV nyugta HASH algoritmusa
+message-navReceipt-hashAlgorithm=sha256
+
+# NAV webszerver igazolástár (truststore)
+nav-webserver-trustore=
+nav-webserver-trustorePassword=
+
+# NAV webszerver webszolgáltatásának címe
+nav-webservice-url=
+
+# NAV webszerver webszolgáltatásának idõtúllépés beállításai
+nav-webservice-connectiontimeout=15000
+nav-webservice-socketimeout=15000
+certificate-cache-time=3600
+
+# Webszolgáltatás modul munkakönyvtára: a nagyméretû üzeneteket itt gyorsítótárazza az Axis2 a webszolgáltatás hívásakor
+axis-tmp-dir=
+
+###### Ügyfél titkosító modul beállítások
+
+# Ügyfél titkosító kulcstár adatok
+EBT_TITKOSITO_KULCS_TAR=
+EBT_TITKOSITO_TIPUS=PKCS12
+EBT_TITKOSITO_KULCS_TAR_JELSZO=
+# Ha nincs megadva a alias, akkor mindegyik tanúsítvánnyal megpróbálja a kititkosítást
+EBT_TITKOSITO_PK_ALIAS=
+EBT_TITKOSITO_PK_JELSZO=
+
+# Pkcs12 kulcstár esetén BC
+# Pkcs11 kulcstár esetén a java.security fájlban regisztrált SunPKCS11 security provider 
+# regisztrálásánál tartozó konfigurációs fájlban található példány név. pl.: SunPKCS11-Oberthur
+EBT_TITKOSITO_PROVIDER=BC
+
+# Ügyfél kititkosító modul:
+#   decrypterFactory - PKCS12, PKCS11
+#   externalDecrypterFactory - Külsõ
+DECRYPTER_FACTORY=decrypterFactory
+
+# externalDecrypterFactory esetén a futtatandó parancs
+# {0} and {1} are generated temp files 
+#  -inkey: private key in PEM format
+#  -passin: private key password
+EXTERNAL_DECRYPT_COMMAND=openssl cms -decrypt -in \{0\} -inform DER -binary -out \{1\}  -inkey d:\\ebt_crypto.privkey_pem -passin pass:secret
+
+
+###### Ügyfél aláíró modul beállítások
+
+# Ügyfél aláíró kulcstár adatok
+EBT_ALAIRO_KULCS_TAR=
+EBT_ALAIRO_PK_ALIAS=
+EBT_ALAIRO_KULCS_TAR_JELSZO=
+EBT_ALAIRO_TIPUS=PKCS12
+
+# Ügyfél aláíró modul:
+# 	pkcs12SignatureToken 			- PKCS12
+# 	pkcs11SignatureToken 			- PKCS11
+# 	externalSignatureConnection 	- Külsõ
+SIGNATURE_TOKEN_CONNECTION=pkcs12SignatureToken
+
+# pkcs11SignatureToken használata esetén a java.security fájlban regisztrált SunPKCS11 security provider 
+# regisztrálásához tartozó konfigurációs fájlban található példány név. pl.: SunPKCS11-Oberthur
+PKCS11_SIGNER_PROVIDER_NAME=
+
+# externalSignatureConnection esetén a futtatandó parancs
+# {0} and {1} are generated temp files, {2} algorithm name
+#  -inkey: private key in PEM format
+#  -passin: private key password
+EXTERNAL_SIGNATURE_COMMAND=openssl pkeyutl -sign -in  \{0\} -passin pass:123456 -inkey /opt/dev/cvs/ebt/trunk/server_app/server/xml/ebt/Teszt_Szerver_alairo.privkey_pem -out  \{1\} -pkeyopt digest:\{2\}
+
+
+###### Idõbélyeg szolgáltatás beállítások
+
+# Idõbélyeg szolgáltatás címe    
+EBT_TSP_URL=
+
+# Idõbélyeg szolgáltatás által használ azonosítás típusa:
+# 	NO_AUTH 	- Nincs azonosítás.
+#	BASIC 		- Basic autentikáció (név, jelszó)
+#	CERTIFICATE	- Kliens autentikációs tanúsítvánnyal történõ azonosítás
+EBT_TSP_AUTH_METHOD=NO_AUTH
+
+# Idõbélyeg szolgáltató felé Basic autentikációs adatok (Ha EBT_TSP_AUTH_METHOD == BASIC)
+EBT_TSP_BASIC_AUTH_USER=
+EBT_TSP_BASIC_AUTH_PASSWORD=
+
+# Idõbélyeg szolgáltató felé autentikációs kulcstár adatok (Ha EBT_TSP_AUTH_METHOD == CERTIFICATE)
+EBT_TSP_KULCS_TAR=
+EBT_TSP_KULCS_TAR_JELSZO=
+EBT_TSP_TIPUS=PKCS12
+EBT_TSP_PK_ALIAS=
+EBT_TSP_PK_JELSZO=
+# Pkcs11 kulcstár esetén a java.security fájlban regisztrált SunPKCS11 security provider 
+# regisztrálásánál tartozó konfigurációs fájlban található példány név. pl.: SunPKCS11-Oberthur
+EBT_TSP_PROVIDER=
+
+
+# Idõbélyeg szolgáltató webszerver igazolástár (truststore)
+EBT_TSP_TRUST_TAR=
+EBT_TSP_TRUST_TAR_JELSZO=
+EBT_TSP_TRUST_TIPUS=JKS
+    
+
+###### HTTP proxy beállítások
+
+PROXY_HOST=
+PROXY_PORT=-1
+PROXY_USERNAME=
+PROXY_PASSWORD=
+# Proxy kivételek listája
+# Regular expression, separated by '|' char, example:     [a-z0-9\.]*\.abc\.com|xyz\.aaa\.hu
+NO_PROXY_HOSTS=
+
+
+###### Bizalmi lista beállítások
+
+# Bizalmi lista címe
+TRUSTEDLIST_CERT_SOURCE=
+# Bizalmi lista frissítési ideje hiba esetén [ms]
+TRUSTEDLIST_RESCHEDULE_ON_ERROR_DELAY=5000
+# Bizalmi lista frissítési ideje alapértelmezetten [ms]
+TRUSTEDLIST_RESCHEDULE_DELAY=3600000
+# Induláskor maximum ennyi ideig vár az aláírás ellenõrzés a bizalmi lista betöltõdésére [ms]
+TRUSTEDLIST_WARM_UP_TIME=30000
+# Bizalmi lista tagállami szûrõ: Vagy megadva a „HU” érték, vagy ha üresen van hagyva, akkor nincs szûrés
+TRUSTEDLIST_TERRITORY_FILTER=HU
+
+TRUSTEDLIST_FILE_CACHE_DIRECTORY=c:\\temp
+
+###### Egyéb beállítások
+
+# SDK munkakönyvtár, ahol az üzenetek feldolgozása zajlik
+ebttransfer-tmp-dir=
+
+#Tranzakció timeout, sec
+DEFAULT_TRANSACTION_TIMEOUT=1200
+
+# A aláírt ASiC üzenet maximális mérete byte-ban, mely elérése után az üzenetet darabolja a kliens.
+UPLOAD_MAX_SEGMENT_SIZE=2800000
+
+###### Fejlesztõi beállítások
+
+# Feldolgozás során a TMP könyvtár tartalmának megõrzésre kerüljön-e? (Y – Igen / N - Nem). 
+# Ha nincs megadva, akkor N az alapértelmezett.
+#_keep-tmp-dir=N
+
+# A letöltött üzenetek feldolgozása folyamat ne ellenõrizze az aláírást. (Y - Ellenõrzés kihagyása / N – Ellenõrzés végrehajtása). 
+# Ha nincs megadva, akkor N az alapértelmezett.
+#_novalidate=N
+
+
+###### Aláírás ellenõrzés beállítások
+
+# ASiC szabványnak való megfelelõségi ellenõrzés: az XAdES aláírást tartalmazó signatures.xml-ben használható külsõ, befoglaló gyökér elemek név és névtér párosai.
+# Vesszõvel elválaszott listában lehet megadni, ha nincs megadva, akkor nincs ellenõrzés a gyökér elemre.
+# Az elfogadott név-névtér párosokat QName formátumban kell megadni. A QName formátum definíciója http://docs.oracle.com/javase/7/docs/api/javax/xml/namespace/QName.html vagy http://jclark.com/xml/xmlns.htm címen érhetõ el.
+#ASIC_ACCEPTED_XADESSIGNATURES_NAMES={http://uri.etsi.org/2918/v1.1.1#}XAdESSignatures,{http://uri.etsi.org/02918/v1.2.1#}XAdESSignatures
+ASIC_ACCEPTED_XADESSIGNATURES_NAMES=
+
+# XAdES aláírás megfelelõségi ellenõrzés: az XAdES aláírásban használható gyökér elemek név és névtér párosai.
+# Vesszõvel elválaszott listában lehet megadni, ha nincs megadva, akkor nincs ellenõrzés a gyökér elemre.
+# Az elfogadott név-névtér párosokat QName formátumban kell megadni. A QName formátum definíciója http://docs.oracle.com/javase/7/docs/api/javax/xml/namespace/QName.html vagy http://jclark.com/xml/xmlns.htm címen érhetõ el.
+#ASIC_ACCEPTED_SIGNATURES_NAMES={http://www.w3.org/2000/09/xmldsig#}Signature
+ASIC_ACCEPTED_SIGNATURES_NAMES=
+
+# XAdES aláírás megfelelõségi ellenõrzés: az elfogadható XML kanonizációk listája.
+# Vesszõvel elválaszott listában lehet megadni, ha nincs megadva, akkor nincs ellenõrzés az XML kanonizációra.
+#ASIC_ACCEPTED_CANONICALIZATIONS=http://www.w3.org/TR/2001/REC-xml-c14n-20010315
+ASIC_ACCEPTED_CANONICALIZATIONS=
