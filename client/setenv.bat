@@ -6,8 +6,10 @@ rem ----------------------------------------------------------------------------
 
 set JAVA_HOME=c:\Program Files\Java\jdk1.8.0_231
 set CLIENT_HOME=c:\ebt\client
-set JAVA_OPTS=-Dlog4j.configuration=log4j.properties
 
+rem alternate logback configuration option
+rem set JAVA_OPTS=-Dlogback.configurationFile=path/to/logback-config.xml
+ 
 REM To debug SSL/TLS errors, see http://docs.oracle.com/javase/1.5.0/docs/guide/security/jsse/ReadDebug.html
 REM and turn on the 
 REM -Djavax.net.debug=all

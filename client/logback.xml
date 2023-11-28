@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+	<appender name="ERR" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>log/error.log</file>
+		<filter class="ch.qos.logback.classic.filter.LevelFilter">
+			<level>ERROR</level>
+			<onMatch>ACCEPT</onMatch>
+			<onMismatch>DENY</onMismatch>
+		</filter>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- daily rollover -->
+			<fileNamePattern>error.%d{yyyy-MM-dd}.log</fileNamePattern>
+			<!-- weekly rollover -->
+			<!-- fileNamePattern>error.%d{yyyy-ww}.log</fileNamePattern -->
+		</rollingPolicy>
+		<append>true</append>
+		<!-- set immediateFlush to false for much higher logging throughput -->
+		<immediateFlush>true</immediateFlush>
+		<!-- encoders are assigned the type
+         ch.qos.logback.classic.encoder.PatternLayoutEncoder by default -->
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} -%5p --- [%t] %-40.40logger{39} : %m%n</pattern>
+		</encoder>
+	</appender>
+	<appender name="FILE"
+	          class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>log/ebt-client.log</file>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- daily rollover -->
+			<fileNamePattern>ebt-client.%d{yyyy-MM-dd}.log</fileNamePattern>
+			<!-- weekly rollover -->
+			<!-- fileNamePattern>ebt-client.%d{yyyy-ww}.log</fileNamePattern -->
+		</rollingPolicy>
+		<append>true</append>
+		<!-- set immediateFlush to false for much higher logging throughput -->
+		<immediateFlush>true</immediateFlush>
+		<!-- encoders are assigned the type
+         ch.qos.logback.classic.encoder.PatternLayoutEncoder by default -->
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} -%5p --- [%t] %-40.40logger{39} : %m%n</pattern>
+		</encoder>
+	</appender>
+	<appender name="WEBSERVICE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>log/webservice.log</file>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- daily rollover -->
+			<fileNamePattern>webservice.%d{yyyy-MM-dd}.log</fileNamePattern>
+			<!-- weekly rollover -->
+			<!-- fileNamePattern>webservice.%d{yyyy-ww}.log</fileNamePattern -->
+		</rollingPolicy>
+		<append>true</append>
+		<!-- set immediateFlush to false for much higher logging throughput -->
+		<immediateFlush>true</immediateFlush>
+		<!-- encoders are assigned the type
+         ch.qos.logback.classic.encoder.PatternLayoutEncoder by default -->
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} -%5p --- [%t] %-40.40logger{39} : %m%n</pattern>
+		</encoder>
+	</appender>
+	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+		<!-- encoders are assigned the type
+         ch.qos.logback.classic.encoder.PatternLayoutEncoder by default -->
+		<encoder>
+			<pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} -%kvp- %msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<root level="INFO">
+		<appender-ref ref="STDOUT"/>
+		<appender-ref ref="FILE"/>
+		<appender-ref ref="ERR"/>
+	</root>
+
+	<!-- egyedi naplozasi szint 
+	<logger name="hu.gov.nav.ebt" level="DEBUG"/>
+	<logger name="eu.europa.esig.dss" level="DEBUG"/>
+
+	<logger name="httpclient" level="DEBUG"/>
+	<logger name="org.apache.commons.httpclient" level="DEBUG"/>
+	-->
+
+	<logger name="webservice"
+	        level="INFO">
+		<appender-ref ref="WEBSERVICE"/>
+	</logger>
+</configuration>

@@ -12,6 +12,8 @@
 export CLIENT_HOME=/data/ebt/client
 export JAVA_HOME=/usr/java/jdk1.8.0_231
 
+# alternate logback configuration option
+# export JAVA_OPTS=-Dlogback.configurationFile=path/to/logback-config.xml
 
 echo " Using CLIENT_HOME: $CLIENT_HOME"
 echo " Using JAVA_HOME:  $JAVA_HOME"
