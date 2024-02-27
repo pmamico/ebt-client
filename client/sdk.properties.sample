@@ -85,6 +85,9 @@ PKCS11_SIGNER_PROVIDER_NAME=
 #  -passin: private key password
 EXTERNAL_SIGNATURE_COMMAND=openssl pkeyutl -sign -in  \{0\} -passin pass:123456 -inkey /opt/dev/cvs/ebt/trunk/server_app/server/xml/ebt/Teszt_Szerver_alairo.privkey_pem -out  \{1\} -pkeyopt digest:\{2\}
 
+# Alairo modul: EBT_DETACHED (nagy meretu allomanyok alairasat tamogatja), DSS_BUILT_IN (az eredeti, DSS-be beepitett ASIC-E alairo komponenst hasznalja)
+EBT_ASIC_SIGNER_TYPE=EBT_DETACHED
+
 
 ###### Idõbélyeg szolgáltatás beállítások
 
