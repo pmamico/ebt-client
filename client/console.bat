@@ -46,6 +46,9 @@ set CLIENT_CLASS_PATH=%CLIENT_HOME%
 FOR %%c in ("lib\*.jar") DO set CLIENT_CLASS_PATH=!CLIENT_CLASS_PATH!;%%c
 rem echo "!CLIENT_CLASS_PATH!"
 
+echo JAVA_HOME: %JAVA_HOME%
+echo JAVA_OPTS: %JAVA_OPTS%
+
 set _RUNJAVA="%JAVA_HOME%\bin\java"
 %_RUNJAVA% %JAVA_OPTS% -cp "!CLIENT_CLASS_PATH!" hu.gov.nav.ebt.client.backend.run.Console %*
 endlocal

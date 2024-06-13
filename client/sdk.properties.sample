@@ -151,6 +151,12 @@ TRUSTEDLIST_FILE_CACHE_DIRECTORY=c:\\temp
 
 ###### Egyéb beállítások
 
+# Amennyiben a klienst futtató gépen vírusirtó mûködik, az ideiglenes állományok/könyvtárak törlése nem feltétlenül 
+# mûködik azonnal. Be lehet állítani a törlési próbálkozások számát és a köztük lévõ várakozások idõtartamát
+#FILE_DELETE_NUM_RETRIES=3
+#FILE_DELETE_SECONDS_BETWEEN_RETRIES=5
+
+
 # SDK munkakönyvtár, ahol az üzenetek feldolgozása zajlik
 ebttransfer-tmp-dir=
 
