@@ -156,6 +156,8 @@ TRUSTEDLIST_FILE_CACHE_DIRECTORY=c:\\temp
 #FILE_DELETE_NUM_RETRIES=3
 #FILE_DELETE_SECONDS_BETWEEN_RETRIES=5
 
+# Az aláírási és titkosítási teszteknél használt xml állomány 
+#EBT_SIGN_ENCRYPT_TEST_XML=classpath:test/content.xml
 
 # SDK munkakönyvtár, ahol az üzenetek feldolgozása zajlik
 ebttransfer-tmp-dir=
